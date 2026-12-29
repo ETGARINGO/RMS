@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#002447">
 
     <!-- App Icons -->
     <link rel="icon" type="image/gif" href="Video.gif">
@@ -17,21 +18,22 @@
             --accent-gold: #D4AF37;
             --accent-gold-soft: rgba(212, 175, 55, 0.22);
             --bg-slate: #001529;
-            --footer-h: 46px;
+            --footer-h: 48px;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
-        body, html {
+        html, body {
             margin: 0;
             padding: 0;
             height: 100vh;
             height: 100dvh;
             width: 100vw;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             background-color: #000;
             color: #fff;
             overflow: hidden;
@@ -49,7 +51,7 @@
             align-items: center;
             gap: 18px;
             z-index: 9999;
-            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s ease;
+            transition: opacity 0.45s var(--ease-smooth), visibility 0.45s ease;
         }
 
         #loader.hidden {
@@ -61,10 +63,10 @@
         .spinner {
             width: 48px;
             height: 48px;
-            border: 3px solid rgba(212, 175, 55, 0.14);
+            border: 3px solid rgba(212, 175, 55, 0.16);
             border-top-color: var(--accent-gold);
             border-radius: 50%;
-            animation: spin 0.9s linear infinite;
+            animation: spin 0.85s linear infinite;
         }
 
         .loader-text {
@@ -72,7 +74,7 @@
             color: rgba(255, 255, 255, 0.9);
             font-size: 11px;
             letter-spacing: 2.2px;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
         }
 
@@ -112,7 +114,7 @@
         }
 
         #flowchart-video.switching {
-            opacity: 0.25;
+            opacity: 0.15;
         }
 
         /* --- TAP HERE TO PLAY OVERLAY --- */
@@ -120,15 +122,17 @@
             position: absolute;
             inset: 0;
             z-index: 15;
-            background: radial-gradient(circle at center, rgba(0, 36, 71, 0.72), rgba(0, 0, 0, 0.9));
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: radial-gradient(circle at center, rgba(0, 36, 71, 0.72), rgba(0, 0, 0, 0.92));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 14px;
             cursor: pointer;
+            text-align: center;
+            padding: 20px;
             transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
@@ -144,22 +148,22 @@
             height: 112px;
             border-radius: 50%;
             padding: 6px;
-            background: rgba(0, 36, 71, 0.92);
+            background: rgba(0, 36, 71, 0.95);
             border: 2px solid var(--accent-gold);
             box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 14px 32px rgba(0, 0, 0, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
             animation: logoPulse 2.2s infinite;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s var(--ease-smooth);
         }
 
         #tap-play-overlay:hover .play-logo-btn {
-            transform: scale(1.04);
+            transform: scale(1.05);
         }
 
         #tap-play-overlay:active .play-logo-btn {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .play-logo-btn img {
@@ -202,8 +206,8 @@
             letter-spacing: 1.2px;
             color: var(--accent-gold);
             text-transform: uppercase;
-            font-weight: 500;
-            opacity: 0.92;
+            font-weight: 600;
+            opacity: 0.95;
         }
 
         @keyframes logoPulse {
@@ -212,12 +216,46 @@
             100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 14px 32px rgba(0, 0, 0, 0.65); }
         }
 
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-14px);
+            background: rgba(0, 24, 48, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.7);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s var(--ease-smooth), visibility 0.22s ease;
+            white-space: nowrap;
+            max-width: calc(100vw - 28px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
         /* --- FOOTER WITH AUDIO CONTROLS --- */
         .portal-footer {
             flex: 0 0 auto;
             min-height: var(--footer-h);
             background: linear-gradient(135deg, var(--ateneo-deep) 0%, var(--bg-slate) 100%);
-            color: rgba(255, 255, 255, 0.78);
+            color: rgba(255, 255, 255, 0.82);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -242,7 +280,19 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.45px;
+        }
+
+        .status-count {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
         }
 
         .pulse-dot {
@@ -303,7 +353,7 @@
         .volume-slider {
             -webkit-appearance: none;
             appearance: none;
-            width: 90px;
+            width: 88px;
             height: 4px;
             background: rgba(255, 255, 255, 0.22);
             border-radius: 2px;
@@ -335,7 +385,7 @@
             min-width: 32px;
             text-align: right;
             font-variant-numeric: tabular-nums;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.72);
         }
 
         /* --- FLOATING ASSISTIVETOUCH BUTTON --- */
@@ -346,8 +396,8 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(0, 36, 71, 0.55);
-            border: 2px solid rgba(212, 175, 55, 0.55);
+            background: rgba(0, 36, 71, 0.58);
+            border: 2px solid rgba(212, 175, 55, 0.58);
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
@@ -356,9 +406,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.15s ease, left 0.2s ease;
+            transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.15s ease, left 0.22s var(--ease-smooth);
             touch-action: none;
-            opacity: 0.42;
+            opacity: 0.45;
         }
 
         #assistive-touch.dragging {
@@ -378,17 +428,17 @@
             width: 20px;
             height: 20px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
             pointer-events: none;
         }
 
-        /* --- ASSISTIVETOUCH HIDDEN FLOWCHART MENU --- */
+        /* --- ASSISTIVETOUCH MENU --- */
         #assistive-backdrop {
             position: fixed;
             inset: 0;
             z-index: 998;
-            background: rgba(0, 10, 20, 0.48);
+            background: rgba(0, 10, 20, 0.5);
             backdrop-filter: blur(2px);
             -webkit-backdrop-filter: blur(2px);
             opacity: 0;
@@ -407,12 +457,14 @@
             position: fixed;
             bottom: 120px;
             right: 20px;
-            width: min(300px, calc(100vw - 24px));
-            background: linear-gradient(160deg, rgba(0, 36, 71, 0.96), rgba(0, 18, 36, 0.98));
-            border: 1.5px solid rgba(212, 175, 55, 0.68);
+            width: min(312px, calc(100vw - 24px));
+            max-height: calc(100dvh - 100px);
+            overflow-y: auto;
+            background: linear-gradient(160deg, rgba(0, 36, 71, 0.97), rgba(0, 16, 32, 0.98));
+            border: 1.5px solid rgba(212, 175, 55, 0.7);
             border-radius: 16px;
             padding: 12px;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             z-index: 1001;
@@ -423,7 +475,7 @@
             transform: scale(0.92) translateY(8px);
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.2s var(--ease-smooth), visibility 0.2s ease;
         }
 
         #assistive-menu.open {
@@ -464,6 +516,12 @@
         .menu-close:hover {
             color: #fff;
             background: rgba(255, 255, 255, 0.12);
+        }
+
+        #menu-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
 
         .menu-item {
@@ -541,21 +599,37 @@
 
         .menu-divider {
             height: 1px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.12);
             margin: 2px 0;
         }
 
-        .menu-item.reload-item {
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.85);
-            font-weight: 500;
-            justify-content: center;
-            padding: 9px 12px;
+        .menu-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
         }
 
-        @media (max-width: 520px) {
+        .menu-item.action-item {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.88);
+            font-weight: 600;
+            font-size: 11.5px;
+            justify-content: center;
+            padding: 8px 10px;
+        }
+
+        .menu-hint {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.3px;
+            padding-top: 2px;
+        }
+
+        @media (max-width: 560px) {
             .status-text { display: none; }
-            .volume-slider { width: 72px; }
+            .volume-slider { width: 68px; }
+            #office-label { display: none; }
         }
     </style>
 </head>
@@ -567,6 +641,9 @@
         <p class="loader-text">Loading Flowcharts</p>
     </div>
 
+    <!-- Status Toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <div class="portal-wrapper">
         <main class="portal-body">
             <!-- Tap Here to Play Overlay -->
@@ -576,13 +653,13 @@
                     <span class="play-badge">▶</span>
                 </div>
                 <span class="tap-play-label">Tap Here to Play</span>
-                <span id="current-video-label">ORPRMD, PRO9 Flowchart</span>
+                <span id="current-video-label">RMS and NUPAS Flowcharts</span>
             </div>
 
             <!-- Full-View Sandboxed Google Drive Iframe -->
             <iframe id="flowchart-video"
                     title="ORPRMD Flowchart Video"
-                    src="https://drive.google.com/file/d/11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV/preview?autoplay=1"
+                    src="about:blank"
                     sandbox="allow-scripts allow-same-origin allow-presentation"
                     allow="autoplay; fullscreen"
                     allowfullscreen
@@ -594,11 +671,12 @@
             <div class="status-badge">
                 <div class="pulse-dot"></div>
                 <span id="footer-status-text" class="status-text">ORPRMD SERVICES • FLOWCHARTS</span>
+                <span id="footer-count" class="status-count">1 / 4</span>
             </div>
 
             <!-- Office Background Sound Controls -->
             <div class="audio-controls">
-                <button id="office-toggle" class="audio-btn" type="button" title="Toggle Office Background Sound" aria-pressed="false">
+                <button id="office-toggle" class="audio-btn" type="button" title="Toggle Office Background Sound (Shortcut: M)" aria-pressed="false">
                     <span id="office-icon" aria-hidden="true">🔇</span>
                     <span id="office-label">Office Sound</span>
                 </button>
@@ -610,7 +688,7 @@
         </footer>
     </div>
 
-    <!-- AssistiveTouch Backdrop & Hidden Flowchart Selector Menu -->
+    <!-- AssistiveTouch Backdrop & Flowchart Selector Menu -->
     <div id="assistive-backdrop"></div>
     <div id="assistive-menu" role="menu" aria-label="Flowchart Selector Menu">
         <div class="menu-header">
@@ -618,61 +696,113 @@
             <button id="menu-close-btn" class="menu-close" type="button" aria-label="Close menu">&times;</button>
         </div>
 
-        <button class="menu-item active" type="button" data-video-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV" data-title="RMS and NUPAS Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">1</span>
-                <span class="menu-name">RMS_and_NUPAS_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <button class="menu-item" type="button" data-video-id="1cV8dwuK4sslVMxgsI89bmOurQ6Q0qmlJ" data-title="MWPPS Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">2</span>
-                <span class="menu-name">MWPPS_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <button class="menu-item" type="button" data-video-id="15om0lALNkielGPFiSuC6xGCSjWnnXB2B" data-title="Placement Promotion Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">3</span>
-                <span class="menu-name">Placement_Promotion_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
+        <div id="menu-items-container"></div>
 
         <div class="menu-divider"></div>
 
-        <button id="menu-reload-btn" class="menu-item reload-item" type="button" role="menuitem">
-            ↻ Reload Current Video
-        </button>
+        <div class="menu-actions-row">
+            <button id="menu-prev-btn" class="menu-item action-item" type="button" role="menuitem">◀ Prev</button>
+            <button id="menu-next-btn" class="menu-item action-item" type="button" role="menuitem">Next ▶</button>
+        </div>
+
+        <div class="menu-actions-row">
+            <button id="menu-reload-btn" class="menu-item action-item" type="button" role="menuitem">↻ Reload</button>
+            <button id="menu-fullscreen-btn" class="menu-item action-item" type="button" role="menuitem">⛶ Fullscreen</button>
+        </div>
+
+        <div class="menu-hint">Keys: 1–4 switch • ←/→ prev/next • R reload • M sound • F fullscreen</div>
     </div>
 
-    <!-- Floating AssistiveTouch Button (Tap to open menu • Drag to move • Long-press to reload) -->
-    <div id="assistive-touch" role="button" tabindex="0" aria-label="AssistiveTouch Flowchart Menu" aria-haspopup="menu" aria-expanded="false" title="Tap to choose flowchart • Drag to move • Long-press to reload">
+    <!-- Floating AssistiveTouch Button -->
+    <div id="assistive-touch" role="button" tabindex="0" aria-label="AssistiveTouch Flowchart Menu" aria-haspopup="menu" aria-expanded="false" title="Tap to open menu • Drag to move • Long-press to reload">
         <div class="touch-inner-circle"></div>
     </div>
 
     <script>
+        /* --- Flowchart Playlist (Single Source of Truth) --- */
+        const FLOWCHARTS = [
+            {
+                id: '11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV',
+                label: 'RMS_and_NUPAS_Flowcharts',
+                title: 'RMS and NUPAS Flowcharts'
+            },
+            {
+                id: '1cV8dwuK4sslVMxgsI89bmOurQ6Q0qmlJ',
+                label: 'MWPPS_Flowcharts',
+                title: 'MWPPS Flowcharts'
+            },
+            {
+                id: '15om0lALNkielGPFiSuC6xGCSjWnnXB2B',
+                label: 'Placement_Promotion_Flowcharts',
+                title: 'Placement Promotion Flowcharts'
+            },
+            {
+                id: '1RvBz40Yghu92KKxuXKMcHMqAQFUJe1Cv',
+                label: 'DLOS_Flowcharts',
+                title: 'DLOS Flowcharts'
+            }
+        ];
+
+        const STORAGE_KEY = 'orprmd_flowcharts_prefs_v2';
+
         const videoFrame = document.getElementById('flowchart-video');
         const loader = document.getElementById('loader');
         const tapPlayOverlay = document.getElementById('tap-play-overlay');
         const currentVideoLabel = document.getElementById('current-video-label');
         const footerStatusText = document.getElementById('footer-status-text');
+        const footerCount = document.getElementById('footer-count');
+        const toastEl = document.getElementById('toast');
 
         const touchBtn = document.getElementById('assistive-touch');
         const assistiveMenu = document.getElementById('assistive-menu');
         const assistiveBackdrop = document.getElementById('assistive-backdrop');
+        const menuItemsContainer = document.getElementById('menu-items-container');
         const menuCloseBtn = document.getElementById('menu-close-btn');
+        const menuPrevBtn = document.getElementById('menu-prev-btn');
+        const menuNextBtn = document.getElementById('menu-next-btn');
         const menuReloadBtn = document.getElementById('menu-reload-btn');
-        const menuItems = Array.from(document.querySelectorAll('.menu-item[data-video-id]'));
+        const menuFullscreenBtn = document.getElementById('menu-fullscreen-btn');
 
-        let currentVideoId = '11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV';
-        let currentVideoTitle = 'RMS and NUPAS Flowcharts';
+        const officeToggle = document.getElementById('office-toggle');
+        const officeIcon = document.getElementById('office-icon');
+        const officeVolume = document.getElementById('office-volume');
+        const volPercent = document.getElementById('vol-percent');
+
+        /* --- Safe Storage Helpers --- */
+        function loadPrefs() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function savePrefs(partial) {
+            try {
+                const next = { ...loadPrefs(), ...partial };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            } catch {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        const prefs = loadPrefs();
+        let currentIndex = Math.max(
+            0,
+            FLOWCHARTS.findIndex((item) => item.id === prefs.lastVideoId)
+        );
+        let switchTimer = null;
+        let toastTimer = null;
 
         function buildEmbedUrl(fileId) {
             return `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
+        }
+
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
         }
 
         function dismissLoader() {
@@ -684,6 +814,76 @@
             dismissLoader();
         });
         setTimeout(dismissLoader, 5000);
+
+        /* --- Render Menu Dynamically --- */
+        function renderMenu() {
+            menuItemsContainer.innerHTML = '';
+            FLOWCHARTS.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'menu-item' + (index === currentIndex ? ' active' : '');
+                btn.dataset.index = String(index);
+                btn.setAttribute('role', 'menuitem');
+
+                const left = document.createElement('span');
+                left.className = 'item-left';
+
+                const num = document.createElement('span');
+                num.className = 'menu-num';
+                num.textContent = String(index + 1);
+
+                const name = document.createElement('span');
+                name.className = 'menu-name';
+                name.textContent = item.label;
+
+                const icon = document.createElement('span');
+                icon.className = 'menu-play-icon';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = '▶';
+
+                left.append(num, name);
+                btn.append(left, icon);
+                btn.addEventListener('click', () => playByIndex(index, true, true));
+                menuItemsContainer.appendChild(btn);
+            });
+        }
+
+        function updateActiveUI() {
+            const item = FLOWCHARTS[currentIndex];
+            currentVideoLabel.textContent = item.title;
+            footerStatusText.textContent = `ORPRMD SERVICES • ${item.title.toUpperCase()}`;
+            footerCount.textContent = `${currentIndex + 1} / ${FLOWCHARTS.length}`;
+
+            const buttons = menuItemsContainer.querySelectorAll('.menu-item');
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function playByIndex(index, autoHideOverlay = true, notify = false) {
+            currentIndex = (index + FLOWCHARTS.length) % FLOWCHARTS.length;
+            const item = FLOWCHARTS[currentIndex];
+            savePrefs({ lastVideoId: item.id });
+            updateActiveUI();
+
+            tapPlayOverlay.classList.toggle('hidden', autoHideOverlay);
+
+            clearTimeout(switchTimer);
+            videoFrame.classList.add('switching');
+            videoFrame.src = 'about:blank';
+            switchTimer = setTimeout(() => {
+                videoFrame.src = buildEmbedUrl(item.id);
+                if (autoHideOverlay) videoFrame.focus();
+            }, 70);
+
+            closeAssistiveMenu();
+            if (notify) showToast(`Playing: ${item.title}`);
+        }
+
+        function restartVideo() {
+            playByIndex(currentIndex, false, false);
+            showToast(`Reloaded: ${FLOWCHARTS[currentIndex].title}`);
+        }
 
         function startEmbeddedVideo() {
             tapPlayOverlay.classList.add('hidden');
@@ -698,38 +898,38 @@
             }
         });
 
-        /* --- Direct Flowchart Switcher --- */
-        function playFlowchart(fileId, title, autoHideOverlay = true) {
-            currentVideoId = fileId;
-            currentVideoTitle = title;
-
-            currentVideoLabel.textContent = title;
-            footerStatusText.textContent = `ORPRMD SERVICES • ${title.toUpperCase()}`;
-
-            menuItems.forEach((btn) => {
-                btn.classList.toggle('active', btn.dataset.videoId === fileId);
-            });
-
-            tapPlayOverlay.classList.toggle('hidden', autoHideOverlay);
-
-            videoFrame.classList.add('switching');
-            videoFrame.src = '';
-            setTimeout(() => {
-                videoFrame.src = buildEmbedUrl(fileId);
-                videoFrame.focus();
-            }, 60);
-
+        /* --- Fullscreen Toggle --- */
+        function toggleFullscreen() {
+            const el = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (el.requestFullscreen) {
+                    el.requestFullscreen().catch(() => showToast('Fullscreen unavailable'));
+                }
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
             closeAssistiveMenu();
         }
 
-        function restartVideo() {
-            playFlowchart(currentVideoId, currentVideoTitle, false);
+        document.addEventListener('fullscreenchange', () => {
+            menuFullscreenBtn.textContent = document.fullscreenElement ? '⛶ Exit Full' : '⛶ Fullscreen';
+        });
+
+        /* --- AssistiveTouch Menu Positioning --- */
+        function clampButtonInsideViewport() {
+            if (touchBtn.style.left === '' && touchBtn.style.top === '') return;
+            const margin = 8;
+            const maxLeft = Math.max(margin, window.innerWidth - touchBtn.offsetWidth - margin);
+            const maxTop = Math.max(margin, window.innerHeight - touchBtn.offsetHeight - 54);
+            const left = Math.max(margin, Math.min(maxLeft, touchBtn.offsetLeft));
+            const top = Math.max(margin, Math.min(maxTop, touchBtn.offsetTop));
+            touchBtn.style.left = `${left}px`;
+            touchBtn.style.top = `${top}px`;
         }
 
-        /* --- AssistiveTouch Menu Open / Close / Smart Positioning --- */
         function positionMenuNearButton() {
             const btnRect = touchBtn.getBoundingClientRect();
-            const menuWidth = Math.min(300, window.innerWidth - 24);
+            const menuWidth = Math.min(312, window.innerWidth - 24);
             const margin = 12;
 
             let left = btnRect.left + btnRect.width - menuWidth;
@@ -763,20 +963,13 @@
         }
 
         function toggleAssistiveMenu() {
-            if (assistiveMenu.classList.contains('open')) {
-                closeAssistiveMenu();
-            } else {
-                openAssistiveMenu();
-            }
+            assistiveMenu.classList.contains('open') ? closeAssistiveMenu() : openAssistiveMenu();
         }
 
-        menuItems.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                playFlowchart(btn.dataset.videoId, btn.dataset.title, true);
-            });
-        });
-
+        menuPrevBtn.addEventListener('click', () => playByIndex(currentIndex - 1, true, true));
+        menuNextBtn.addEventListener('click', () => playByIndex(currentIndex + 1, true, true));
         menuReloadBtn.addEventListener('click', restartVideo);
+        menuFullscreenBtn.addEventListener('click', toggleFullscreen);
         menuCloseBtn.addEventListener('click', closeAssistiveMenu);
         assistiveBackdrop.addEventListener('click', closeAssistiveMenu);
 
@@ -787,19 +980,38 @@
             }
         });
 
+        /* --- Keyboard Shortcuts --- */
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+            const key = e.key.toLowerCase();
+            if (key === 'escape') {
                 closeAssistiveMenu();
+                return;
             }
-            if (e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-                (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+            if (key === 'f12' ||
+                (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+                (e.ctrlKey && key === 'u')) {
                 e.preventDefault();
-                return false;
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            if (key >= '1' && key <= String(FLOWCHARTS.length)) {
+                playByIndex(Number(key) - 1, true, true);
+            } else if (e.key === 'ArrowRight') {
+                playByIndex(currentIndex + 1, true, true);
+            } else if (e.key === 'ArrowLeft') {
+                playByIndex(currentIndex - 1, true, true);
+            } else if (key === 'r') {
+                restartVideo();
+            } else if (key === 'm') {
+                officeToggle.click();
+            } else if (key === 'f') {
+                toggleFullscreen();
             }
         });
 
         window.addEventListener('resize', () => {
+            clampButtonInsideViewport();
             if (assistiveMenu.classList.contains('open')) {
                 positionMenuNearButton();
             }
@@ -811,17 +1023,17 @@
         let isOfficeSoundOn = false;
         let typingTimer = null;
 
-        const officeToggle = document.getElementById('office-toggle');
-        const officeIcon = document.getElementById('office-icon');
-        const officeVolume = document.getElementById('office-volume');
-        const volPercent = document.getElementById('vol-percent');
+        if (typeof prefs.volume === 'number') {
+            officeVolume.value = String(Math.max(0, Math.min(100, prefs.volume)));
+            volPercent.textContent = `${officeVolume.value}%`;
+        }
 
         function initOfficeAudio() {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext();
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioCtx();
 
             masterGain = audioCtx.createGain();
-            masterGain.gain.value = (officeVolume.value / 100) * 0.6;
+            masterGain.gain.value = (Number(officeVolume.value) / 100) * 0.6;
             masterGain.connect(audioCtx.destination);
 
             // Soft brown noise for calm office AC / room tone
@@ -851,8 +1063,6 @@
             lowpass.connect(toneGain);
             toneGain.connect(masterGain);
             roomTone.start();
-
-            scheduleSubtleClicks();
         }
 
         function playSoftClick() {
@@ -881,7 +1091,8 @@
         }
 
         function scheduleSubtleClicks() {
-            if (typingTimer) clearTimeout(typingTimer);
+            clearTimeout(typingTimer);
+            if (!isOfficeSoundOn) return;
             const delay = 180 + Math.random() * 1400;
             typingTimer = setTimeout(() => {
                 if (isOfficeSoundOn && Math.random() > 0.35) {
@@ -895,34 +1106,38 @@
         }
 
         officeToggle.addEventListener('click', () => {
-            if (!audioCtx) {
-                initOfficeAudio();
-            }
+            if (!audioCtx) initOfficeAudio();
             if (isOfficeSoundOn) {
                 audioCtx.suspend();
                 isOfficeSoundOn = false;
+                clearTimeout(typingTimer);
                 officeToggle.classList.remove('active');
                 officeToggle.setAttribute('aria-pressed', 'false');
                 officeIcon.textContent = '🔇';
+                showToast('Office Sound: Off');
             } else {
                 audioCtx.resume();
                 isOfficeSoundOn = true;
+                scheduleSubtleClicks();
                 officeToggle.classList.add('active');
                 officeToggle.setAttribute('aria-pressed', 'true');
                 officeIcon.textContent = '🔊';
+                showToast('Office Sound: On');
             }
         });
 
         officeVolume.addEventListener('input', () => {
             const val = parseInt(officeVolume.value, 10);
             volPercent.textContent = `${val}%`;
+            savePrefs({ volume: val });
             if (masterGain && audioCtx) {
                 masterGain.gain.setTargetAtTime((val / 100) * 0.6, audioCtx.currentTime, 0.05);
             }
         });
 
-        /* --- AssistiveTouch Drag, Edge-Snap & Gesture Handlers --- */
+        /* --- AssistiveTouch Pointer Drag, Edge-Snap & Long-Press --- */
         let isDragging = false;
+        let pointerId = null;
         let startX = 0;
         let startY = 0;
         let initialX = 0;
@@ -930,13 +1145,23 @@
         let longPressTimer = null;
         let longPressTriggered = false;
 
-        function startDrag(e) {
+        if (prefs.btnPos && typeof prefs.btnPos.left === 'number' && typeof prefs.btnPos.top === 'number') {
+            touchBtn.style.left = `${prefs.btnPos.left}px`;
+            touchBtn.style.top = `${prefs.btnPos.top}px`;
+            touchBtn.style.right = 'auto';
+            touchBtn.style.bottom = 'auto';
+            clampButtonInsideViewport();
+        }
+
+        touchBtn.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            pointerId = e.pointerId;
+            touchBtn.setPointerCapture(pointerId);
+
             isDragging = false;
             longPressTriggered = false;
-            const point = e.type === 'touchstart' ? e.touches[0] : e;
-
-            startX = point.clientX;
-            startY = point.clientY;
+            startX = e.clientX;
+            startY = e.clientY;
             initialX = touchBtn.offsetLeft;
             initialY = touchBtn.offsetTop;
 
@@ -946,20 +1171,12 @@
                     restartVideo();
                 }
             }, 650);
+        });
 
-            if (e.type === 'touchstart') {
-                window.addEventListener('touchmove', moveDrag, { passive: false });
-                window.addEventListener('touchend', endDrag);
-            } else {
-                window.addEventListener('mousemove', moveDrag);
-                window.addEventListener('mouseup', endDrag);
-            }
-        }
-
-        function moveDrag(e) {
-            const point = e.type === 'touchmove' ? e.touches[0] : e;
-            const dx = point.clientX - startX;
-            const dy = point.clientY - startY;
+        touchBtn.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== pointerId) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
 
             if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
                 isDragging = true;
@@ -968,13 +1185,9 @@
             }
 
             if (isDragging) {
-                if (e.cancelable) e.preventDefault();
                 const margin = 8;
-                let left = initialX + dx;
-                let top = initialY + dy;
-
-                left = Math.max(margin, Math.min(window.innerWidth - touchBtn.offsetWidth - margin, left));
-                top = Math.max(margin, Math.min(window.innerHeight - touchBtn.offsetHeight - 54, top));
+                const left = Math.max(margin, Math.min(window.innerWidth - touchBtn.offsetWidth - margin, initialX + dx));
+                const top = Math.max(margin, Math.min(window.innerHeight - touchBtn.offsetHeight - 54, initialY + dy));
 
                 touchBtn.style.left = `${left}px`;
                 touchBtn.style.top = `${top}px`;
@@ -985,35 +1198,38 @@
                     positionMenuNearButton();
                 }
             }
-        }
+        });
 
-        function endDrag() {
+        function finishPointer(e) {
+            if (e.pointerId !== pointerId) return;
             clearTimeout(longPressTimer);
             touchBtn.classList.remove('dragging');
+            try { touchBtn.releasePointerCapture(pointerId); } catch {}
+            pointerId = null;
 
             if (isDragging) {
-                // Snap AssistiveTouch to the nearest side edge
                 const margin = 16;
                 const centerX = touchBtn.offsetLeft + touchBtn.offsetWidth / 2;
                 const snapLeft = centerX < window.innerWidth / 2
                     ? margin
                     : window.innerWidth - touchBtn.offsetWidth - margin;
                 touchBtn.style.left = `${snapLeft}px`;
+                savePrefs({ btnPos: { left: snapLeft, top: touchBtn.offsetTop } });
                 if (assistiveMenu.classList.contains('open')) {
-                    setTimeout(positionMenuNearButton, 210);
+                    setTimeout(positionMenuNearButton, 220);
                 }
             } else if (!longPressTriggered) {
                 toggleAssistiveMenu();
             }
-
-            window.removeEventListener('mousemove', moveDrag);
-            window.removeEventListener('mouseup', endDrag);
-            window.removeEventListener('touchmove', moveDrag);
-            window.removeEventListener('touchend', endDrag);
         }
 
-        touchBtn.addEventListener('mousedown', startDrag);
-        touchBtn.addEventListener('touchstart', startDrag, { passive: false });
+        touchBtn.addEventListener('pointerup', finishPointer);
+        touchBtn.addEventListener('pointercancel', finishPointer);
+
+        /* --- Init --- */
+        renderMenu();
+        updateActiveUI();
+        videoFrame.src = buildEmbedUrl(FLOWCHARTS[currentIndex].id);
     </script>
 </body>
 </html>
