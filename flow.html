@@ -60,7 +60,7 @@
             overflow: hidden;
         }
 
-        /* --- FULL-VIEW IFRAME CONTAINER --- */
+        /* --- FULL-VIEW MEDIA CONTAINER --- */
         .portal-body {
             flex: 1 1 auto;
             background-color: #000;
@@ -71,7 +71,7 @@
         }
 
         /* Crops the top ~60px Google Drive header/pop-out button out of view */
-        #flowchart-video {
+        #flowchart-iframe {
             position: absolute;
             top: -60px;
             left: 0;
@@ -80,6 +80,18 @@
             border: none;
             background-color: #000;
             display: block;
+            outline: none;
+        }
+
+        /* Direct MP4 Player (Hidden by default until triggered via AssistiveTouch) */
+        #flowchart-mp4 {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            object-fit: contain;
+            display: none;
             outline: none;
         }
 
@@ -207,17 +219,20 @@
             border: 2px solid rgba(212, 175, 55, 0.5);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             z-index: 999;
             cursor: move;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.3s, transform 0.1s, border-color 0.3s;
+            transition: opacity 0.3s, transform 0.15s, border-color 0.3s;
             touch-action: none;
-            opacity: 0.45;
+            opacity: 0.35;
         }
 
-        #assistive-touch:hover, #assistive-touch:active {
+        #assistive-touch:hover,
+        #assistive-touch:active,
+        #assistive-touch.menu-open {
             opacity: 0.95;
             border-color: var(--accent-gold);
         }
@@ -229,6 +244,75 @@
             background: rgba(255, 255, 255, 0.85);
             box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
             pointer-events: none;
+        }
+
+        /* --- HIDDEN ASSISTIVETOUCH MENU --- */
+        #assistive-menu {
+            position: fixed;
+            bottom: 118px;
+            right: 20px;
+            width: 220px;
+            background: rgba(0, 26, 51, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 998;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #assistive-menu.open {
+            display: flex;
+        }
+
+        .menu-header {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            padding: 2px 6px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 2px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .menu-item:hover {
+            background: rgba(212, 175, 55, 0.18);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .menu-item.active {
+            background: rgba(212, 175, 55, 0.28);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .menu-tag {
+            font-size: 9px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.4px;
         }
 
         @media (max-width: 520px) {
@@ -247,20 +331,28 @@
 
     <div class="portal-wrapper">
         <main class="portal-body">
-            <!-- Full-View Sandboxed Google Drive Iframe (Pop-out/Redirect Button Cropped & Blocked) -->
-            <iframe id="flowchart-video"
+            <!-- Default View: Cropped Sandboxed Google Drive Preview -->
+            <iframe id="flowchart-iframe"
                     src="https://drive.google.com/file/d/1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae/preview?autoplay=1"
                     sandbox="allow-scripts allow-same-origin allow-presentation"
                     allow="autoplay; fullscreen"
                     allowfullscreen
                     loading="eager">
             </iframe>
+
+            <!-- Hidden Direct MP4 Player (Activated via AssistiveTouch Menu) -->
+            <video id="flowchart-mp4"
+                   playsinline
+                   loop
+                   controls
+                   preload="metadata">
+            </video>
         </main>
 
         <footer class="portal-footer">
             <div class="status-badge">
                 <div class="pulse-dot"></div>
-                <span class="status-text">ORPRMD SERVICES • CONTINUOUS PLAYBACK</span>
+                <span class="status-text" id="status-text">ORPRMD SERVICES • CONTINUOUS PLAYBACK</span>
             </div>
 
             <!-- Office Background Sound Controls -->
@@ -277,14 +369,51 @@
         </footer>
     </div>
 
-    <!-- Floating AssistiveTouch Button -->
-    <div id="assistive-touch" title="Double tap or long press to reload video">
+    <!-- Floating AssistiveTouch Button (Tap for Menu, Long-Press to Reload) -->
+    <div id="assistive-touch" title="Tap for direct MP4 menu • Long press to reload">
         <div class="touch-inner-circle"></div>
     </div>
 
+    <!-- Hidden AssistiveTouch Menu -->
+    <div id="assistive-menu" role="menu" aria-label="Playback Options">
+        <div class="menu-header">Direct Playback Options</div>
+        <button class="menu-item active" data-mode="embed" data-id="1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae">
+            <span>Flowchart 1 (Default)</span>
+            <span class="menu-tag">EMBED</span>
+        </button>
+        <button class="menu-item" data-mode="mp4" data-id="1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae">
+            <span>Flowchart 1 Direct</span>
+            <span class="menu-tag">MP4</span>
+        </button>
+        <button class="menu-item" data-mode="embed" data-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV">
+            <span>Flowchart 2</span>
+            <span class="menu-tag">EMBED</span>
+        </button>
+        <button class="menu-item" data-mode="mp4" data-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV">
+            <span>Flowchart 2 Direct</span>
+            <span class="menu-tag">MP4</span>
+        </button>
+        <button class="menu-item" id="btn-reload">
+            <span>Reload Current</span>
+            <span class="menu-tag">↻</span>
+        </button>
+    </div>
+
     <script>
-        const videoFrame = document.getElementById('flowchart-video');
-        const driveEmbedUrl = 'https://drive.google.com/file/d/1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae/preview?autoplay=1';
+        const iframeEl = document.getElementById('flowchart-iframe');
+        const mp4El = document.getElementById('flowchart-mp4');
+        const statusText = document.getElementById('status-text');
+
+        let currentMode = 'embed';
+        let currentId = '1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae';
+
+        function getEmbedUrl(fileId) {
+            return `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
+        }
+
+        function getDirectMp4Url(fileId) {
+            return `https://drive.google.com/uc?export=download&id=${fileId}`;
+        }
 
         function dismissLoader() {
             const loader = document.getElementById('loader');
@@ -296,9 +425,57 @@
             }
         }
 
-        // Hide preloader once iframe finishes loading
-        videoFrame.addEventListener('load', dismissLoader);
+        iframeEl.addEventListener('load', dismissLoader);
         setTimeout(dismissLoader, 5000);
+
+        function loadMedia(mode, fileId) {
+            currentMode = mode;
+            currentId = fileId;
+
+            if (mode === 'mp4') {
+                iframeEl.style.display = 'none';
+                iframeEl.src = 'about:blank';
+
+                mp4El.style.display = 'block';
+                mp4El.src = getDirectMp4Url(fileId);
+                mp4El.load();
+                mp4El.play().catch(() => {
+                    // Autoplay may be blocked until user interaction
+                });
+                statusText.textContent = 'ORPRMD SERVICES • DIRECT MP4 MODE';
+            } else {
+                mp4El.pause();
+                mp4El.style.display = 'none';
+                mp4El.removeAttribute('src');
+                mp4El.load();
+
+                iframeEl.style.display = 'block';
+                iframeEl.src = getEmbedUrl(fileId);
+                statusText.textContent = 'ORPRMD SERVICES • CONTINUOUS PLAYBACK';
+            }
+
+            updateActiveMenuItem();
+        }
+
+        function reloadCurrent() {
+            if (currentMode === 'mp4') {
+                mp4El.currentTime = 0;
+                mp4El.load();
+                mp4El.play().catch(() => {});
+            } else {
+                iframeEl.src = 'about:blank';
+                setTimeout(() => {
+                    iframeEl.src = getEmbedUrl(currentId);
+                }, 50);
+            }
+        }
+
+        function updateActiveMenuItem() {
+            document.querySelectorAll('#assistive-menu .menu-item[data-mode]').forEach(btn => {
+                const match = btn.dataset.mode === currentMode && btn.dataset.id === currentId;
+                btn.classList.toggle('active', match);
+            });
+        }
 
         // Prevent common inspect shortcuts
         window.addEventListener('keydown', function (e) {
@@ -335,7 +512,6 @@
             masterGain.gain.value = (officeVolume.value / 100) * 0.6;
             masterGain.connect(audioCtx.destination);
 
-            // Soft brown noise for calm office AC / room tone
             const bufferSize = audioCtx.sampleRate * 4;
             const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const output = noiseBuffer.getChannelData(0);
@@ -363,7 +539,6 @@
             toneGain.connect(masterGain);
             roomTone.start();
 
-            // Subtle distant office key-clicks
             scheduleSubtleClicks();
         }
 
@@ -431,23 +606,51 @@
             }
         });
 
-        // Double tap / long press AssistiveTouch to reload & restart the Drive video
-        function restartVideo() {
-            videoFrame.src = '';
-            setTimeout(() => {
-                videoFrame.src = driveEmbedUrl;
-            }, 50);
+        /* --- AssistiveTouch Drag, Menu & Gesture Handlers --- */
+        const touchBtn = document.getElementById('assistive-touch');
+        const touchMenu = document.getElementById('assistive-menu');
+        let isDragging = false;
+        let longPressed = false;
+        let startX, startY, initialX, initialY;
+        let longPressTimer;
+
+        function positionMenuNearButton() {
+            const rect = touchBtn.getBoundingClientRect();
+            const menuWidth = 220;
+            const margin = 12;
+
+            let left = rect.right - menuWidth;
+            if (left < margin) left = margin;
+            if (left + menuWidth > window.innerWidth - margin) {
+                left = window.innerWidth - menuWidth - margin;
+            }
+
+            let top = rect.top - touchMenu.offsetHeight - 10;
+            if (top < margin) {
+                top = rect.bottom + 10;
+            }
+
+            touchMenu.style.left = left + 'px';
+            touchMenu.style.top = top + 'px';
+            touchMenu.style.right = 'auto';
+            touchMenu.style.bottom = 'auto';
         }
 
-        /* --- AssistiveTouch Drag & Gesture Handlers --- */
-        const touchBtn = document.getElementById('assistive-touch');
-        let isDragging = false;
-        let startX, startY, initialX, initialY;
-        let lastTap = 0;
-        let longPressTimer;
+        function toggleMenu(forceState) {
+            const willOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !touchMenu.classList.contains('open');
+
+            touchMenu.classList.toggle('open', willOpen);
+            touchBtn.classList.toggle('menu-open', willOpen);
+            if (willOpen) {
+                positionMenuNearButton();
+            }
+        }
 
         function startDrag(e) {
             isDragging = false;
+            longPressed = false;
             const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
             const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
             
@@ -458,9 +661,10 @@
 
             longPressTimer = setTimeout(() => {
                 if (!isDragging) {
-                    restartVideo();
+                    longPressed = true;
+                    reloadCurrent();
                 }
-            }, 500);
+            }, 600);
 
             if (e.type === 'touchstart') {
                 window.addEventListener('touchmove', moveDrag, { passive: false });
@@ -481,6 +685,7 @@
             if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
                 isDragging = true;
                 clearTimeout(longPressTimer);
+                toggleMenu(false);
             }
 
             if (isDragging) {
@@ -501,14 +706,8 @@
         function endDrag() {
             clearTimeout(longPressTimer);
 
-            if (!isDragging) {
-                const currentTime = new Date().getTime();
-                const tapGap = currentTime - lastTap;
-
-                if (tapGap < 300 && tapGap > 0) {
-                    restartVideo();
-                }
-                lastTap = currentTime;
+            if (!isDragging && !longPressed) {
+                toggleMenu();
             }
 
             window.removeEventListener('mousemove', moveDrag);
@@ -519,6 +718,26 @@
 
         touchBtn.addEventListener('mousedown', startDrag);
         touchBtn.addEventListener('touchstart', startDrag, { passive: false });
+
+        // Handle hidden menu button clicks
+        document.querySelectorAll('#assistive-menu .menu-item[data-mode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                loadMedia(btn.dataset.mode, btn.dataset.id);
+                toggleMenu(false);
+            });
+        });
+
+        document.getElementById('btn-reload').addEventListener('click', () => {
+            reloadCurrent();
+            toggleMenu(false);
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!touchBtn.contains(e.target) && !touchMenu.contains(e.target)) {
+                toggleMenu(false);
+            }
+        });
     </script>
 </body>
 </html>
