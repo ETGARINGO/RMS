@@ -83,7 +83,7 @@
             outline: none;
         }
 
-        /* --- TAP LOGO TO PLAY OVERLAY --- */
+        /* --- TAP HERE TO PLAY OVERLAY --- */
         #tap-play-overlay {
             position: absolute;
             inset: 0;
@@ -500,14 +500,14 @@
 
     <div class="portal-wrapper">
         <main class="portal-body">
-            <!-- Tap Logo to Play Overlay -->
-            <div id="tap-play-overlay" role="button" tabindex="0" aria-label="Tap logo to play video">
+            <!-- TAP HERE TO PLAY Overlay -->
+            <div id="tap-play-overlay" role="button" tabindex="0" aria-label="TAP HERE TO PLAY video">
                 <div class="play-logo-btn">
                     <img src="Video.gif" alt="ORPRMD Logo">
                     <span class="play-badge">▶</span>
                 </div>
-                <span class="tap-play-label">Tap Logo to Play</span>
-                <span id="current-video-label">RMS and NUPAS Flowcharts</span>
+                <span class="tap-play-label">TAP HERE TO PLAY</span>
+                <span id="current-video-label">ORPRMD Flowcharts</span>
             </div>
 
             <!-- Full-View Sandboxed Google Drive Iframe (Pop-out/Redirect Button Cropped & Blocked) -->
@@ -548,7 +548,7 @@
             <button id="menu-close-btn" class="menu-close" aria-label="Close menu">&times;</button>
         </div>
 
-        <button class="menu-item active" data-video-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV" data-title="RMS and NUPAS Flowcharts" role="menuitem">
+        <button class="menu-item active" data-video-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV" data-title="ORPRMD Flowcharts" role="menuitem">
             <span class="item-left">
                 <span class="menu-num">1</span>
                 <span class="menu-name">RMS_and_NUPAS_Flowcharts</span>
@@ -598,7 +598,7 @@
         const menuItems = document.querySelectorAll('.menu-item[data-video-id]');
 
         let currentVideoId = '11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV';
-        let currentVideoTitle = 'RMS and NUPAS Flowcharts';
+        let currentVideoTitle = 'ORPRMD Flowcharts';
 
         function buildEmbedUrl(fileId) {
             return `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
