@@ -70,28 +70,17 @@
             overflow: hidden;
         }
 
+        /* Crops the top ~60px Google Drive header/pop-out button out of view */
         #flowchart-video {
             position: absolute;
-            top: 0;
+            top: -60px;
             left: 0;
             width: 100%;
-            height: 100%;
+            height: calc(100% + 60px);
             border: none;
             background-color: #000;
             display: block;
             outline: none;
-        }
-
-        /* Blocks clicking Google Drive's top-right pop-out / redirect button */
-        .popout-blocker {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 80px;
-            height: 80px;
-            z-index: 10;
-            background: transparent;
-            cursor: default;
         }
 
         /* --- FOOTER WITH AUDIO CONTROLS --- */
@@ -258,10 +247,7 @@
 
     <div class="portal-wrapper">
         <main class="portal-body">
-            <!-- Invisible shield to prevent clicking the top-right Drive pop-out button -->
-            <div class="popout-blocker" aria-hidden="true"></div>
-
-            <!-- Full-View Sandboxed Google Drive Iframe (No Redirects / No Popups) -->
+            <!-- Full-View Sandboxed Google Drive Iframe (Pop-out/Redirect Button Cropped & Blocked) -->
             <iframe id="flowchart-video"
                     src="https://drive.google.com/file/d/1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae/preview?autoplay=1"
                     sandbox="allow-scripts allow-same-origin allow-presentation"
