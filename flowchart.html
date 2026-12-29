@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" href="Video.gif">
+    <link rel="apple-touch-icon" href="Video.gif">
+    
+    <title>Flowcharts | ORPRMD Services</title>
+    
+    <style>
+        :root {
+            --ateneo-blue: #003A70;
+            --ateneo-deep: #002447;
+            --accent-gold: #D4AF37;
+            --bg-slate: #001a33;
+            --header-h: 8vh; 
+            --footer-h: 3vh;
+            --min-header: 65px;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html { 
+            margin: 0; padding: 0; 
+            height: 100vh; width: 100vw;
+            height: 100dvh;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background-color: var(--ateneo-deep);
+            color: #333;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* --- PRELOADER --- */
+        #loader {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, var(--ateneo-blue), var(--ateneo-deep));
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .spinner {
+            width: 50px; height: 50px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- AUTO-FIT GRID LAYOUT --- */
+        .portal-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+        }
+
+        /* --- HEADER --- */
+        .portal-header {
+            flex: 0 0 auto;
+            min-height: var(--min-header);
+            height: var(--header-h);
+            background: linear-gradient(135deg, var(--ateneo-deep) 0%, var(--ateneo-blue) 100%);
+            display: flex; align-items: center; padding: 0 2vw;
+            border-bottom: 3px solid var(--accent-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            z-index: 100;
+        }
+
+        .logo-group { display: flex; align-items: center; gap: 1.2vw; }
+
+        .logo-frame {
+            position: relative; 
+            width: clamp(45px, 5vh, 65px); 
+            height: clamp(45px, 5vh, 65px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20%;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-img {
+            max-width: 80%; max-height: 80%;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        .title-block { display: flex; flex-direction: column; }
+
+        .main-title {
+            font-size: clamp(1rem, 2.2vh, 1.6rem); 
+            font-weight: 800; color: #fff;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            line-height: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sub-tag {
+            font-size: clamp(0.6rem, 1.1vh, 0.8rem); 
+            color: var(--accent-gold);
+            font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; margin-top: 4px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        /* --- FULL AUTO-FIT VIDEO BODY --- */
+        .portal-body {
+            flex: 1 1 auto;
+            background-color: var(--bg-slate);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #flowchart-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #000;
+            display: block;
+            outline: none;
+        }
+
+        /* --- FOOTER --- */
+        .portal-footer {
+            flex: 0 0 auto;
+            height: var(--footer-h);
+            min-height: 25px;
+            background: #001a33;
+            color: rgba(255,255,255,0.5);
+            display: flex; align-items: center; justify-content: center;
+            font-size: clamp(8px, 1vh, 11px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .status-badge {
+            display: flex; align-items: center; gap: 8px;
+            padding: 0 15px;
+        }
+
+        .pulse-dot {
+            height: 6px; width: 6px;
+            background-color: #10b981; border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* --- FLOATING ASSISTIVETOUCH BUTTON --- */
+        #assistive-touch {
+            position: fixed;
+            bottom: 60px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 36, 71, 0.35);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s, transform 0.1s, border-color 0.3s;
+            touch-action: none;
+            opacity: 0.5;
+        }
+
+        #assistive-touch:hover, #assistive-touch:active {
+            opacity: 0.95;
+            border-color: var(--accent-gold);
+        }
+
+        .touch-inner-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- Interactive Preloader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="color: white; font-size: 11px; letter-spacing: 2px; margin-top: 20px; font-weight: 300;">LOADING FLOWCHARTS</p>
+    </div>
+
+    <div class="portal-wrapper">
+        <header class="portal-header">
+            <div class="logo-group">
+                <div class="logo-frame">
+                    <img src="Video.gif" alt="ORPRMD Logo" class="brand-img">
+                </div>
+                <div class="title-block">
+                    <span class="main-title">Flowcharts</span>
+                    <span class="sub-tag">ORPRMD SERVICES</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="portal-body">
+            <video id="flowchart-video"
+                   src="Flowcharts_Narrated.mp4"
+                   autoplay
+                   loop
+                   muted
+                   playsinline
+                   controls
+                   preload="auto">
+                Your browser does not support the video tag.
+            </video>
+        </main>
+
+        <footer class="portal-footer">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                <span>ORPRMD SERVICES • CONTINUOUS PLAYBACK</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating AssistiveTouch Button -->
+    <div id="assistive-touch" title="Double tap or long press to replay">
+        <div class="touch-inner-circle"></div>
+    </div>
+
+    <script>
+        const video = document.getElementById('flowchart-video');
+
+        function dismissLoader() {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 600);
+            }
+        }
+
+        // Dismiss loader as soon as the video is ready to play
+        video.addEventListener('canplay', () => {
+            dismissLoader();
+            video.play().catch(() => {});
+        });
+
+        // Fallback in case the video takes longer or is cached
+        setTimeout(dismissLoader, 5000);
+
+        // Force replay always if playback ends for any reason
+        video.addEventListener('ended', () => {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+        });
+
+        // Prevent common inspect shortcuts
+        window.addEventListener('keydown', function (e) {
+            if (e.keyCode == 123 || 
+               (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || 
+               (e.ctrlKey && e.keyCode == 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        function adjustHeight() {
+            document.body.style.height = window.innerHeight + "px";
+        }
+        window.addEventListener('resize', adjustHeight);
+        adjustHeight();
+
+        // Double tap / long press AssistiveTouch to restart & unmute video
+        function restartVideo() {
+            video.currentTime = 0;
+            video.muted = false;
+            video.play().catch(() => {});
+        }
+
+        /* --- AssistiveTouch Drag & Gesture Handlers --- */
+        const touchBtn = document.getElementById('assistive-touch');
+        let isDragging = false;
+        let startX, startY, initialX, initialY;
+        let lastTap = 0;
+        let longPressTimer;
+
+        function startDrag(e) {
+            isDragging = false;
+            const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+            
+            startX = clientX;
+            startY = clientY;
+            initialX = touchBtn.offsetLeft;
+            initialY = touchBtn.offsetTop;
+
+            longPressTimer = setTimeout(() => {
+                if (!isDragging) {
+                    restartVideo();
+                }
+            }, 500);
+
+            if (e.type === 'touchstart') {
+                window.addEventListener('touchmove', moveDrag, { passive: false });
+                window.addEventListener('touchend', endDrag);
+            } else {
+                window.addEventListener('mousemove', moveDrag);
+                window.addEventListener('mouseup', endDrag);
+            }
+        }
+
+        function moveDrag(e) {
+            const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+            
+            const dx = clientX - startX;
+            const dy = clientY - startY;
+
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                isDragging = true;
+                clearTimeout(longPressTimer);
+            }
+
+            if (isDragging) {
+                if (e.cancelable) e.preventDefault();
+                let left = initialX + dx;
+                let top = initialY + dy;
+
+                left = Math.max(0, Math.min(window.innerWidth - touchBtn.offsetWidth, left));
+                top = Math.max(0, Math.min(window.innerHeight - touchBtn.offsetHeight, top));
+
+                touchBtn.style.left = left + 'px';
+                touchBtn.style.top = top + 'px';
+                touchBtn.style.right = 'auto';
+                touchBtn.style.bottom = 'auto';
+            }
+        }
+
+        function endDrag() {
+            clearTimeout(longPressTimer);
+
+            if (!isDragging) {
+                const currentTime = new Date().getTime();
+                const tapGap = currentTime - lastTap;
+
+                if (tapGap < 300 && tapGap > 0) {
+                    restartVideo();
+                }
+                lastTap = currentTime;
+            }
+
+            window.removeEventListener('mousemove', moveDrag);
+            window.removeEventListener('mouseup', endDrag);
+            window.removeEventListener('touchmove', moveDrag);
+            window.removeEventListener('touchend', endDrag);
+        }
+
+        touchBtn.addEventListener('mousedown', startDrag);
+        touchBtn.addEventListener('touchstart', startDrag, { passive: false });
+    </script>
+</body>
+</html>
