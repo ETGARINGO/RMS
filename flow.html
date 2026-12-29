@@ -56,27 +56,42 @@
             flex-direction: column;
             height: 100vh;
             height: 100dvh;
-            width: 100%;
+            width: 100vw;
+            overflow: hidden;
         }
 
-        /* --- FULL AUTO-FIT VIDEO BODY --- */
+        /* --- FULL-VIEW IFRAME CONTAINER --- */
         .portal-body {
             flex: 1 1 auto;
             background-color: #000;
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
         }
 
         #flowchart-video {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             border: none;
             background-color: #000;
             display: block;
             outline: none;
+        }
+
+        /* Blocks clicking Google Drive's top-right pop-out / redirect button */
+        .popout-blocker {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 10;
+            background: transparent;
+            cursor: default;
         }
 
         /* --- FOOTER WITH AUDIO CONTROLS --- */
@@ -92,6 +107,7 @@
             font-size: 11px;
             border-top: 2px solid var(--accent-gold);
             gap: 12px;
+            z-index: 20;
         }
 
         .status-badge {
@@ -242,9 +258,13 @@
 
     <div class="portal-wrapper">
         <main class="portal-body">
-            <!-- Google Drive Embedded Video Player -->
+            <!-- Invisible shield to prevent clicking the top-right Drive pop-out button -->
+            <div class="popout-blocker" aria-hidden="true"></div>
+
+            <!-- Full-View Sandboxed Google Drive Iframe (No Redirects / No Popups) -->
             <iframe id="flowchart-video"
                     src="https://drive.google.com/file/d/1Kd6cDQWOCJzpeL_u3JqSz1jo2PUw_Xae/preview?autoplay=1"
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
                     allow="autoplay; fullscreen"
                     allowfullscreen
                     loading="eager">
