@@ -8,14 +8,13 @@
     <link rel="icon" type="image/gif" href="Video.gif">
     <link rel="apple-touch-icon" href="Video.gif">
 
-    <title>Flowcharts | ORPRMD Services</title>
+    <title>Flowcharts | ORPRMD, PRO9 All Sections</title>
 
     <style>
         :root {
             --ateneo-blue: #003A70;
             --ateneo-deep: #002447;
             --accent-gold: #D4AF37;
-            --accent-gold-soft: rgba(212, 175, 55, 0.22);
             --bg-slate: #001529;
             --footer-h: 46px;
         }
@@ -111,7 +110,7 @@
             transition: opacity 0.25s ease;
         }
 
-        #flowchart-video.switching {
+        #flowchart-video.reloading {
             opacity: 0.25;
         }
 
@@ -212,7 +211,7 @@
             100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 14px 32px rgba(0, 0, 0, 0.65); }
         }
 
-        /* --- FOOTER WITH AUDIO CONTROLS --- */
+        /* --- FOOTER WITH AUDIO & RELOAD CONTROLS --- */
         .portal-footer {
             flex: 0 0 auto;
             min-height: var(--footer-h);
@@ -260,15 +259,14 @@
             50% { opacity: 0.4; }
         }
 
-        /* --- OFFICE AMBIENCE CONTROLS --- */
-        .audio-controls {
+        .footer-controls {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
         }
 
-        .audio-btn {
+        .ctrl-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.5);
             color: var(--accent-gold);
@@ -284,11 +282,11 @@
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
-        .audio-btn:hover {
+        .ctrl-btn:hover {
             background: rgba(212, 175, 55, 0.2);
         }
 
-        .audio-btn.active {
+        .ctrl-btn.active {
             background: var(--accent-gold);
             border-color: var(--accent-gold);
             color: var(--ateneo-deep);
@@ -338,224 +336,11 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        /* --- FLOATING ASSISTIVETOUCH BUTTON --- */
-        #assistive-touch {
-            position: fixed;
-            bottom: calc(62px + env(safe-area-inset-bottom, 0px));
-            right: 20px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(0, 36, 71, 0.55);
-            border: 2px solid rgba(212, 175, 55, 0.55);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 1000;
-            cursor: grab;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.15s ease, left 0.2s ease;
-            touch-action: none;
-            opacity: 0.42;
-        }
-
-        #assistive-touch.dragging {
-            cursor: grabbing;
-            transition: opacity 0.15s ease, border-color 0.15s ease;
-            transform: scale(1.06);
-        }
-
-        #assistive-touch:hover,
-        #assistive-touch:active,
-        #assistive-touch.menu-open {
-            opacity: 0.98;
-            border-color: var(--accent-gold);
-        }
-
-        .touch-inner-circle {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
-            pointer-events: none;
-        }
-
-        /* --- ASSISTIVETOUCH HIDDEN FLOWCHART MENU --- */
-        #assistive-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 998;
-            background: rgba(0, 10, 20, 0.48);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, visibility 0.2s ease;
-        }
-
-        #assistive-backdrop.open {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        #assistive-menu {
-            position: fixed;
-            bottom: 120px;
-            right: 20px;
-            width: min(300px, calc(100vw - 24px));
-            background: linear-gradient(160deg, rgba(0, 36, 71, 0.96), rgba(0, 18, 36, 0.98));
-            border: 1.5px solid rgba(212, 175, 55, 0.68);
-            border-radius: 16px;
-            padding: 12px;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            z-index: 1001;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            opacity: 0;
-            transform: scale(0.92) translateY(8px);
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-        }
-
-        #assistive-menu.open {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .menu-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 2px 6px 8px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-        }
-
-        .menu-title {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-        }
-
-        .menu-close {
-            background: transparent;
-            border: none;
-            color: rgba(255, 255, 255, 0.72);
-            font-size: 18px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 2px 7px;
-            border-radius: 6px;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .menu-close:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .menu-item {
-            width: 100%;
-            text-align: left;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #fff;
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            transition: background 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
-        }
-
-        .menu-item:hover,
-        .menu-item:focus-visible {
-            background: rgba(212, 175, 55, 0.18);
-            border-color: rgba(212, 175, 55, 0.55);
-            outline: none;
-        }
-
-        .menu-item:active {
-            transform: scale(0.98);
-        }
-
-        .menu-item.active {
-            background: var(--accent-gold-soft);
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
-
-        .menu-item .item-left {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            min-width: 0;
-        }
-
-        .menu-num {
-            width: 22px;
-            height: 22px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--accent-gold);
-            font-size: 11px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .menu-item.active .menu-num {
-            background: var(--accent-gold);
-            color: var(--ateneo-deep);
-        }
-
-        .menu-name {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .menu-play-icon {
-            font-size: 11px;
-            opacity: 0.9;
-            flex-shrink: 0;
-        }
-
-        .menu-divider {
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-            margin: 2px 0;
-        }
-
-        .menu-item.reload-item {
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.85);
-            font-weight: 500;
-            justify-content: center;
-            padding: 9px 12px;
-        }
-
-        @media (max-width: 520px) {
+        @media (max-width: 560px) {
             .status-text { display: none; }
-            .volume-slider { width: 72px; }
+            .volume-slider { width: 68px; }
+            .ctrl-label { display: none; }
+            .ctrl-btn { padding: 5px 9px; }
         }
     </style>
 </head>
@@ -576,13 +361,13 @@
                     <span class="play-badge">▶</span>
                 </div>
                 <span class="tap-play-label">Tap Here to Play</span>
-                <span id="current-video-label">ORPRMD, PRO9 Flowchart</span>
+                <span id="current-video-label">ORPRMD, PRO9 • All Sections</span>
             </div>
 
-            <!-- Full-View Sandboxed Google Drive Iframe -->
+            <!-- Full-View Sandboxed Google Drive Iframe (Single MP4 for All Sections) -->
             <iframe id="flowchart-video"
-                    title="ORPRMD Flowchart Video"
-                    src="https://drive.google.com/file/d/11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV/preview?autoplay=1"
+                    title="ORPRMD, PRO9 All Sections Flowchart Video"
+                    src="https://drive.google.com/file/d/19bFZulu0H0OPFb-v2VcrUIdUXn5wWtgF/preview?autoplay=1"
                     sandbox="allow-scripts allow-same-origin allow-presentation"
                     allow="autoplay; fullscreen"
                     allowfullscreen
@@ -593,14 +378,19 @@
         <footer class="portal-footer">
             <div class="status-badge">
                 <div class="pulse-dot"></div>
-                <span id="footer-status-text" class="status-text">ORPRMD SERVICES • RMS AND NUPAS FLOWCHARTS</span>
+                <span id="footer-status-text" class="status-text">ORPRMD, PRO9 • ALL SECTIONS FLOWCHARTS</span>
             </div>
 
-            <!-- Office Background Sound Controls -->
-            <div class="audio-controls">
-                <button id="office-toggle" class="audio-btn" type="button" title="Toggle Office Background Sound" aria-pressed="false">
+            <div class="footer-controls">
+                <button id="reload-btn" class="ctrl-btn" type="button" title="Reload Video" aria-label="Reload Video">
+                    <span aria-hidden="true">↻</span>
+                    <span class="ctrl-label">Reload</span>
+                </button>
+
+                <!-- Office Background Sound Controls -->
+                <button id="office-toggle" class="ctrl-btn" type="button" title="Toggle Office Background Sound" aria-pressed="false">
                     <span id="office-icon" aria-hidden="true">🔇</span>
-                    <span id="office-label">Office Sound</span>
+                    <span class="ctrl-label">Office Sound</span>
                 </button>
                 <div class="volume-wrap">
                     <input id="office-volume" class="volume-slider" type="range" min="0" max="100" value="35" aria-label="Office Background Volume">
@@ -610,86 +400,20 @@
         </footer>
     </div>
 
-    <!-- AssistiveTouch Backdrop & Hidden Flowchart Selector Menu -->
-    <div id="assistive-backdrop"></div>
-    <div id="assistive-menu" role="menu" aria-label="Flowchart Selector Menu">
-        <div class="menu-header">
-            <span class="menu-title">Select Flowchart</span>
-            <button id="menu-close-btn" class="menu-close" type="button" aria-label="Close menu">&times;</button>
-        </div>
-
-        <button class="menu-item active" type="button" data-video-id="11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV" data-title="RMS and NUPAS Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">1</span>
-                <span class="menu-name">RMS_and_NUPAS_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <button class="menu-item" type="button" data-video-id="1cV8dwuK4sslVMxgsI89bmOurQ6Q0qmlJ" data-title="MWPPS Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">2</span>
-                <span class="menu-name">MWPPS_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <button class="menu-item" type="button" data-video-id="15om0lALNkielGPFiSuC6xGCSjWnnXB2B" data-title="Placement Promotion Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">3</span>
-                <span class="menu-name">Placement_Promotion_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <!-- Replace YOUR_DLOS_FILE_ID with the actual Google Drive file ID for DLOS_Flowcharts -->
-        <button class="menu-item" type="button" data-video-id="YOUR_DLOS_FILE_ID" data-title="DLOS Flowcharts" role="menuitem">
-            <span class="item-left">
-                <span class="menu-num">4</span>
-                <span class="menu-name">DLOS_Flowcharts</span>
-            </span>
-            <span class="menu-play-icon" aria-hidden="true">▶</span>
-        </button>
-
-        <div class="menu-divider"></div>
-
-        <button id="menu-reload-btn" class="menu-item reload-item" type="button" role="menuitem">
-            ↻ Reload Current Video
-        </button>
-    </div>
-
-    <!-- Floating AssistiveTouch Button (Tap to open menu • Drag to move • Long-press to reload) -->
-    <div id="assistive-touch" role="button" tabindex="0" aria-label="AssistiveTouch Flowchart Menu" aria-haspopup="menu" aria-expanded="false" title="Tap to choose flowchart • Drag to move • Long-press to reload">
-        <div class="touch-inner-circle"></div>
-    </div>
-
     <script>
+        const VIDEO_EMBED_URL = 'https://drive.google.com/file/d/19bFZulu0H0OPFb-v2VcrUIdUXn5wWtgF/preview?autoplay=1';
+
         const videoFrame = document.getElementById('flowchart-video');
         const loader = document.getElementById('loader');
         const tapPlayOverlay = document.getElementById('tap-play-overlay');
-        const currentVideoLabel = document.getElementById('current-video-label');
-        const footerStatusText = document.getElementById('footer-status-text');
-
-        const touchBtn = document.getElementById('assistive-touch');
-        const assistiveMenu = document.getElementById('assistive-menu');
-        const assistiveBackdrop = document.getElementById('assistive-backdrop');
-        const menuCloseBtn = document.getElementById('menu-close-btn');
-        const menuReloadBtn = document.getElementById('menu-reload-btn');
-        const menuItems = Array.from(document.querySelectorAll('.menu-item[data-video-id]'));
-
-        let currentVideoId = '11rsbAazXN3dnTfLrvLae9Sfl6YZDwCuV';
-        let currentVideoTitle = 'RMS and NUPAS Flowcharts';
-
-        function buildEmbedUrl(fileId) {
-            return `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
-        }
+        const reloadBtn = document.getElementById('reload-btn');
 
         function dismissLoader() {
             loader.classList.add('hidden');
         }
 
         videoFrame.addEventListener('load', () => {
-            videoFrame.classList.remove('switching');
+            videoFrame.classList.remove('reloading');
             dismissLoader();
         });
         setTimeout(dismissLoader, 5000);
@@ -707,115 +431,22 @@
             }
         });
 
-        /* --- Direct Flowchart Switcher --- */
-        function playFlowchart(fileId, title, autoHideOverlay = true) {
-            if (!fileId || fileId === 'YOUR_DLOS_FILE_ID') {
-                alert('Please replace YOUR_DLOS_FILE_ID in the HTML with the Google Drive file ID for DLOS_Flowcharts.');
-                return;
-            }
-
-            currentVideoId = fileId;
-            currentVideoTitle = title;
-
-            currentVideoLabel.textContent = title;
-            footerStatusText.textContent = `ORPRMD SERVICES • ${title.toUpperCase()}`;
-
-            menuItems.forEach((btn) => {
-                btn.classList.toggle('active', btn.dataset.videoId === fileId);
-            });
-
-            tapPlayOverlay.classList.toggle('hidden', autoHideOverlay);
-
-            videoFrame.classList.add('switching');
+        reloadBtn.addEventListener('click', () => {
+            tapPlayOverlay.classList.remove('hidden');
+            videoFrame.classList.add('reloading');
             videoFrame.src = '';
             setTimeout(() => {
-                videoFrame.src = buildEmbedUrl(fileId);
+                videoFrame.src = VIDEO_EMBED_URL;
                 videoFrame.focus();
             }, 60);
-
-            closeAssistiveMenu();
-        }
-
-        function restartVideo() {
-            playFlowchart(currentVideoId, currentVideoTitle, false);
-        }
-
-        /* --- AssistiveTouch Menu Open / Close / Smart Positioning --- */
-        function positionMenuNearButton() {
-            const btnRect = touchBtn.getBoundingClientRect();
-            const menuWidth = Math.min(300, window.innerWidth - 24);
-            const margin = 12;
-
-            let left = btnRect.left + btnRect.width - menuWidth;
-            left = Math.max(margin, Math.min(window.innerWidth - menuWidth - margin, left));
-
-            assistiveMenu.style.left = `${left}px`;
-            assistiveMenu.style.right = 'auto';
-
-            if (btnRect.top > window.innerHeight * 0.45) {
-                assistiveMenu.style.bottom = `${window.innerHeight - btnRect.top + 12}px`;
-                assistiveMenu.style.top = 'auto';
-            } else {
-                assistiveMenu.style.top = `${btnRect.bottom + 12}px`;
-                assistiveMenu.style.bottom = 'auto';
-            }
-        }
-
-        function openAssistiveMenu() {
-            positionMenuNearButton();
-            assistiveMenu.classList.add('open');
-            assistiveBackdrop.classList.add('open');
-            touchBtn.classList.add('menu-open');
-            touchBtn.setAttribute('aria-expanded', 'true');
-        }
-
-        function closeAssistiveMenu() {
-            assistiveMenu.classList.remove('open');
-            assistiveBackdrop.classList.remove('open');
-            touchBtn.classList.remove('menu-open');
-            touchBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        function toggleAssistiveMenu() {
-            if (assistiveMenu.classList.contains('open')) {
-                closeAssistiveMenu();
-            } else {
-                openAssistiveMenu();
-            }
-        }
-
-        menuItems.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                playFlowchart(btn.dataset.videoId, btn.dataset.title, true);
-            });
-        });
-
-        menuReloadBtn.addEventListener('click', restartVideo);
-        menuCloseBtn.addEventListener('click', closeAssistiveMenu);
-        assistiveBackdrop.addEventListener('click', closeAssistiveMenu);
-
-        touchBtn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleAssistiveMenu();
-            }
         });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeAssistiveMenu();
-            }
             if (e.key === 'F12' ||
                 (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
                 (e.ctrlKey && e.key.toUpperCase() === 'U')) {
                 e.preventDefault();
                 return false;
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (assistiveMenu.classList.contains('open')) {
-                positionMenuNearButton();
             }
         });
 
@@ -934,100 +565,6 @@
                 masterGain.gain.setTargetAtTime((val / 100) * 0.6, audioCtx.currentTime, 0.05);
             }
         });
-
-        /* --- AssistiveTouch Drag, Edge-Snap & Gesture Handlers --- */
-        let isDragging = false;
-        let startX = 0;
-        let startY = 0;
-        let initialX = 0;
-        let initialY = 0;
-        let longPressTimer = null;
-        let longPressTriggered = false;
-
-        function startDrag(e) {
-            isDragging = false;
-            longPressTriggered = false;
-            const point = e.type === 'touchstart' ? e.touches[0] : e;
-
-            startX = point.clientX;
-            startY = point.clientY;
-            initialX = touchBtn.offsetLeft;
-            initialY = touchBtn.offsetTop;
-
-            longPressTimer = setTimeout(() => {
-                if (!isDragging) {
-                    longPressTriggered = true;
-                    restartVideo();
-                }
-            }, 650);
-
-            if (e.type === 'touchstart') {
-                window.addEventListener('touchmove', moveDrag, { passive: false });
-                window.addEventListener('touchend', endDrag);
-            } else {
-                window.addEventListener('mousemove', moveDrag);
-                window.addEventListener('mouseup', endDrag);
-            }
-        }
-
-        function moveDrag(e) {
-            const point = e.type === 'touchmove' ? e.touches[0] : e;
-            const dx = point.clientX - startX;
-            const dy = point.clientY - startY;
-
-            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-                isDragging = true;
-                touchBtn.classList.add('dragging');
-                clearTimeout(longPressTimer);
-            }
-
-            if (isDragging) {
-                if (e.cancelable) e.preventDefault();
-                const margin = 8;
-                let left = initialX + dx;
-                let top = initialY + dy;
-
-                left = Math.max(margin, Math.min(window.innerWidth - touchBtn.offsetWidth - margin, left));
-                top = Math.max(margin, Math.min(window.innerHeight - touchBtn.offsetHeight - 54, top));
-
-                touchBtn.style.left = `${left}px`;
-                touchBtn.style.top = `${top}px`;
-                touchBtn.style.right = 'auto';
-                touchBtn.style.bottom = 'auto';
-
-                if (assistiveMenu.classList.contains('open')) {
-                    positionMenuNearButton();
-                }
-            }
-        }
-
-        function endDrag() {
-            clearTimeout(longPressTimer);
-            touchBtn.classList.remove('dragging');
-
-            if (isDragging) {
-                // Snap AssistiveTouch to the nearest side edge
-                const margin = 16;
-                const centerX = touchBtn.offsetLeft + touchBtn.offsetWidth / 2;
-                const snapLeft = centerX < window.innerWidth / 2
-                    ? margin
-                    : window.innerWidth - touchBtn.offsetWidth - margin;
-                touchBtn.style.left = `${snapLeft}px`;
-                if (assistiveMenu.classList.contains('open')) {
-                    setTimeout(positionMenuNearButton, 210);
-                }
-            } else if (!longPressTriggered) {
-                toggleAssistiveMenu();
-            }
-
-            window.removeEventListener('mousemove', moveDrag);
-            window.removeEventListener('mouseup', endDrag);
-            window.removeEventListener('touchmove', moveDrag);
-            window.removeEventListener('touchend', endDrag);
-        }
-
-        touchBtn.addEventListener('mousedown', startDrag);
-        touchBtn.addEventListener('touchstart', startDrag, { passive: false });
     </script>
 </body>
 </html>
